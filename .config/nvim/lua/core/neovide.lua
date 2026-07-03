@@ -80,7 +80,7 @@ if vim.g.neovide then
   -- toggle opacity
   --------------------------------------------------------------------------------
   local opaque = 1.0
-  local transparent = 0.8
+  local transparent = 0.85
   vim.g.neovide_opacity = transparent
   vim.g.neovide_normal_opacity = transparent
 

@@ -3,6 +3,7 @@ allow_remote_control yes
 copy_on_select yes
 
 include themes/noctalia.conf
+# include themes/tokyo_night.conf
 
 # cursor animation
 # cursor_trail 1
@@ -26,9 +27,11 @@ map f11 toggle_fullscreen
 map ctrl+backspace send_text all \x17
 map ctrl+[ send_text all \x1b
 map ctrl+m send_text all \x0d
+map ctrl+h send_text all \x7f
+map ctrl+0 change_font_size all 0
 
 # Background
-# background_opacity 0.80
+background_opacity 0.80
 
 
 # BEGIN_KITTY_THEME

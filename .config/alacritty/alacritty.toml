@@ -20,8 +20,7 @@ family = "FiraCodeNerdFontMono"
 style = "Regular"
 
 [window]
-# opacity = 0.85
-opacity = 1
+opacity = 0.85
 padding = { x = 0, y = 0 }
 dynamic_padding = true
 # resize_increments = true

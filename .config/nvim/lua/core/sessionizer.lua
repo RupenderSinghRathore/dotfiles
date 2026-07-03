@@ -52,7 +52,8 @@ M.open_project = function()
     vim.cmd("tcd " .. vim.fn.fnameescape(full_path))
 
     -- vim.cmd("Telescope find_files")
-    vim.cmd("Explore")
+    -- vim.cmd("Explore")
+    -- vim.cmd("Yazi cwd")
   end)
 end
 
@@ -160,7 +161,73 @@ M.change_dir = function()
     -- if #listed_buffers == 1 then
     --   vim.cmd("Ex")
     -- end
+    -- vim.cmd("Yazi cwd")
   end)
+end
+
+M.change_dir_pwd = function()
+  local pickers = require("telescope.pickers")
+  local finders = require("telescope.finders")
+  local conf = require("telescope.config").values
+  local actions = require("telescope.actions")
+  local action_state = require("telescope.actions.state")
+
+  local find_cmd = {
+    "fd",
+    ".",
+    "--type d",
+    "--max-depth 1",
+    "--hidden",
+    "--no-ignore",
+    "--exclude .git",
+    "--exclude .cache",
+    "--exclude .obsidian",
+  }
+  local cmd = table.concat(find_cmd, " ")
+  local results = vim.fn.systemlist(cmd)
+
+  if vim.v.shell_error ~= 0 then
+    print("Error running find")
+    return
+  end
+
+  pickers
+    .new({}, {
+      prompt_title = "Directories",
+      finder = finders.new_table({
+        results = results,
+      }),
+      sorter = conf.generic_sorter({}),
+
+      attach_mappings = function(prompt_bufnr)
+        actions.select_default:replace(function()
+          local picker = action_state.get_current_picker(prompt_bufnr)
+          local entry = action_state.get_selected_entry()
+          local input = picker:_get_prompt()
+
+          actions.close(prompt_bufnr)
+
+          local dir
+
+          if entry then
+            dir = entry[1]
+          elseif input ~= "" then
+            dir = input
+          else
+            return
+          end
+
+          if vim.fn.isdirectory(dir) == 0 then
+            vim.fn.mkdir(dir, "p")
+          end
+
+          vim.cmd.tcd(vim.fn.fnameescape(dir))
+          -- vim.cmd("Yazi cwd")
+        end)
+        return true
+      end,
+    })
+    :find()
 end
 
 return M

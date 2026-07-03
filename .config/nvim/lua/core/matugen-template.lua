@@ -1,5 +1,11 @@
 local M = {}
 
+local function clear_terminal_colors()
+  for i = 0, 15 do
+    vim.g["terminal_color_" .. i] = nil
+  end
+end
+
 function M.setup()
   require("base16-colorscheme").setup({
     -- Background tones

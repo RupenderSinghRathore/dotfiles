@@ -1,26 +1,32 @@
 local M = {}
 
+local function clear_terminal_colors()
+  for i = 0, 15 do
+    vim.g["terminal_color_" .. i] = nil
+  end
+end
+
 function M.setup()
   require("base16-colorscheme").setup({
     -- Background tones
-    base00 = "#181210", -- Default Background
-    base01 = "#251e1c", -- Lighter Background (status bars)
-    base02 = "#2f2926", -- Selection Background
-    base03 = "#a08d85", -- Comments, Invisibles
+    base00 = "#212337", -- Default Background
+    base01 = "#292e42", -- Lighter Background (status bars)
+    base02 = "#31374f", -- Selection Background
+    base03 = "#606b9d", -- Comments, Invisibles
     -- Foreground tones
-    base04 = "#d8c2ba", -- Dark Foreground (status bars)
-    base05 = "#ede0db", -- Default Foreground
-    base06 = "#ede0db", -- Light Foreground
-    base07 = "#ede0db", -- Lightest Foreground
+    base04 = "#abb4da", -- Dark Foreground (status bars)
+    base05 = "#ebfafa", -- Default Foreground
+    base06 = "#ebfafa", -- Light Foreground
+    base07 = "#ebfafa", -- Lightest Foreground
     -- Accent colors
-    base08 = "#ffb4ab", -- Variables, XML Tags, Errors
-    base09 = "#d1c88f", -- Integers, Constants
-    base0A = "#e6bead", -- Classes, Search Background
-    base0B = "#ffb695", -- Strings, Diff Inserted
-    base0C = "#d1c88f", -- Regex, Escape Chars
-    base0D = "#ffb695", -- Functions, Methods
-    base0E = "#e6bead", -- Keywords, Storage
-    base0F = "#93000a", -- Deprecated, Embedded Tags
+    base08 = "#f16c75", -- Variables, XML Tags, Errors
+    base09 = "#a48cf2", -- Integers, Constants
+    base0A = "#04d1f9", -- Classes, Search Background
+    base0B = "#37f499", -- Strings, Diff Inserted
+    base0C = "#a48cf2", -- Regex, Escape Chars
+    base0D = "#86f8c1", -- Functions, Methods
+    base0E = "#82e9fd", -- Keywords, Storage
+    base0F = "#a8020d", -- Deprecated, Embedded Tags
   })
 end
 

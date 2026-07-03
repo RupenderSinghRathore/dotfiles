@@ -47,6 +47,11 @@ window-rule {
     // default-window-height { fixed 600; }
 }
 window-rule {
+    match title="Ping Pong"
+    open-floating true
+    // default-window-height { fixed 600; }
+}
+window-rule {
     match app-id="Blanket"
     open-floating true
     // default-column-width { proportion 0.70; }
@@ -57,7 +62,6 @@ window-rule {
     match app-id="xdg-desktop-portal-gtk"
     open-floating true
     // default-column-width { proportion 0.70; }
-    // default-window-height { fixed 600; }
     // geometry-corner-radius 12.0
     // clip-to-geometry true
 }
@@ -139,9 +143,9 @@ window-rule {
 }
 window-rule {
     // match app-id="Spotify"
-
     match app-id=r"(?i)^spotify$"
     open-on-workspace "4"
+    default-column-width { fixed 830; }
 }
 window-rule {
     match app-id="spotube"

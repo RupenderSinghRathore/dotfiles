@@ -29,24 +29,24 @@ return {
                 ["tokio"] = { "main", "test" },
               },
             },
-            check = {
-              command = "clippy",
-              extraArgs = { "--target-dir", "/tmp/rust-analyzer-check" },
-            },
+            -- check = {
+            --   command = "clippy",
+            --   extraArgs = { "--target-dir", "/tmp/rust-analyzer-check" },
+            -- },
             cargo = {
               buildScripts = { enable = false },
             },
             diagnostics = {
-              enable = true,
-              experimental = { enable = false },
+              enable = false,
+              -- experimental = { enable = false },
             },
             inlayHints = {
-              enable = true,
-              chainingHints = { enable = false },
-              typeHints = { enable = true },
+              enable = false,
+              -- chainingHints = { enable = false },
+              -- typeHints = { enable = true },
             },
             completion = {
-              postfix = { enable = false },
+              postfix = { enable = true },
             },
           },
         },

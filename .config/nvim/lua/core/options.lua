@@ -42,6 +42,7 @@ vim.opt.iskeyword:append("-") -- Hyphenated words recognized by searches (defaul
 vim.opt.formatoptions:remove({ "c", "r", "o" }) -- Don't insert the current comment leader automatically for auto-wrapping comments using 'textwidth', hitting <Enter> in insert mode, or hitting 'o' or 'O' in normal mode. (default: 'croql')
 vim.opt.textwidth = 0
 vim.opt.runtimepath:remove("/usr/share/vim/vimfiles") -- Separate Vim plugins from Neovim in case Vim still in use (default: includes this path if Vim is installed)
+vim.g.netrw_bufsettings = "noma nomod nu rnu nobl nowrap ro"
 
 -- Tabline setup
 --vim.o.showtabline = 0 -- Always hides tabs
@@ -54,7 +55,7 @@ vim.o.scroll = 10
 vim.o.winborder = "rounded"
 -- vim.o.rulerformat = "%-18(%l,%c%)%=%f"
 -- vim.o.rulerformat = "%-16(%l%)%=%t"
-vim.g.netrw_liststyle = 3
+vim.g.netrw_liststyle = 1
 vim.opt.guicursor = "n-v-c-i-r-cr-o-sm:block"
 vim.g.db_ui_expand_tables_by_default = 1
 
@@ -63,6 +64,8 @@ vim.opt.cursorline = true
 
 -- remove yank messages
 vim.o.report = 99999
+
+vim.env.MANPAGER = "bat"
 
 -- vim.api.nvim_create_autocmd("BufWritePost", {
 --   pattern = "*",
@@ -118,3 +121,19 @@ if vim.fn.executable("nvr") == 1 then
   vim.env.EDITOR = "nvr -cc split --remote-wait"
   vim.env.GIT_EDITOR = "nvr -cc split --remote-wait"
 end
+
+vim.api.nvim_create_user_command("Pydoc", function(opts)
+  vim.cmd("new")
+
+  vim.bo.buftype = "nofile"
+  vim.bo.bufhidden = "wipe"
+  vim.bo.swapfile = false
+  vim.bo.modifiable = true
+
+  vim.cmd("read !python -m pydoc " .. vim.fn.shellescape(opts.args))
+  vim.cmd("1delete")
+
+  vim.bo.filetype = "man"
+  vim.bo.modified = false
+  vim.bo.modifiable = false
+end, { nargs = 1 })

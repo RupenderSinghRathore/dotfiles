@@ -66,7 +66,12 @@ vim.keymap.set("n", "<leader>fc", function()
   require("core.sessionizer").change_dir()
 end, { desc = "Change dir" })
 
-vim.keymap.set("n", "<leader>fC", ":tcd ", opts)
+-- vim.keymap.set("n", "<leader>fC", ":tcd ", opts)
+vim.keymap.set("n", "<leader>.", function()
+  require("core.sessionizer").change_dir_pwd()
+end, { desc = "Change dir" })
+
+-- vim.keymap.set("n", "<leader>oo", "<cmd>Ex<CR>", opts)
 
 --------------------------------------------------------------------------------
 -- Insert mode
@@ -97,7 +102,8 @@ end, { desc = "lazygit" })
 --------------------------------------------------------------------------------
 
 -- save file
-vim.keymap.set("n", "<leader>sa", "<cmd>w<CR>", silent_desc("save"))
+-- vim.keymap.set("n", "<leader>sa", "<cmd>w<CR>", silent_desc("save"))
+vim.keymap.set("n", "<C-s>", "<cmd>w<CR>", silent_desc("save"))
 vim.keymap.set("n", "u", "<cmd>undo<CR>", silent_desc("undo"))
 vim.keymap.set("n", "<C-r>", "<cmd>redo<CR>", silent_desc("redo"))
 vim.keymap.set("n", "<leader>sq", "<cmd>wq<CR>", opts)
@@ -134,8 +140,6 @@ end, { desc = "Toggle terminal" })
 vim.keymap.set("t", "<C-m>", "<CR>", silent_desc("enter for all tui"))
 
 vim.api.nvim_set_keymap("t", "<C-k>", [[<C-\><C-n><C-w>k]], desc("goto top split"))
--- vim.api.nvim_set_keymap("t", "<Esc><Esc>", [[<C-\><C-n>]], opts)
-vim.api.nvim_set_keymap("t", "<C-Space>[", [[<C-\><C-n>]], desc("goto normal mode"))
 -- vim.api.nvim_set_keymap("t", "<C-q>", [[<C-\><C-n><cmd>bdelete!<CR>]], opts)
 
 vim.keymap.set({ "n", "i", "v", "t" }, "<C-Space>t", function()
@@ -166,6 +170,10 @@ vim.keymap.set("n", "<C-Space>T", function()
     detach = true,
   })
 end, { desc = "external terminal" })
+
+
+-- vim.api.nvim_set_keymap("t", "<C-[>", [[<C-\><C-n>]], opts)
+vim.api.nvim_set_keymap("t", "<C-Space>[", [[<C-\><C-n>]], desc("goto normal mode"))
 
 --------------------------------------------------------------------------------
 -- LSP
@@ -306,7 +314,6 @@ vim.keymap.set("i", "{K", "{<CR>}<Esc>O", { noremap = true })
 --------------------------------------------------------------------------------
 vim.keymap.set({ "n" }, "<C-/>", "gcc", { remap = true })
 vim.keymap.set("v", "<C-/>", "gc", { remap = true })
-
 
 --------------------------------------------------------------------------------
 -- Rebinds

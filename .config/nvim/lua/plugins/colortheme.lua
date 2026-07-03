@@ -52,24 +52,25 @@ return {
       style = "night",
       -- transparent = true,
     },
-    config = function(_, opts)
-      require("tokyonight").setup(opts)
-      vim.cmd.colorscheme("tokyonight")
-
-      -- Toggle transparency
-      -- vim.keymap.set("n", "<leader>tT", function()
-      --   opts.transparent = not opts.transparent
-      --   require("tokyonight").setup(opts)
-      --   vim.cmd.colorscheme("tokyonight")
-      -- end, { desc = "Toggle tokyonight transparency" })
+    -- config = function(_, opts)
+    --   require("tokyonight").setup(opts)
+    --   vim.cmd.colorscheme("tokyonight")
+    --
+    --   -- Toggle transparency
+    --   -- vim.keymap.set("n", "<leader>tT", function()
+    --   --   opts.transparent = not opts.transparent
+    --   --   require("tokyonight").setup(opts)
+    --   --   vim.cmd.colorscheme("tokyonight")
+    --   -- end, { desc = "Toggle tokyonight transparency" })
+    -- end,
+  },
+  {
+    "RRethy/base16-nvim",
+    priority = 1000,
+    config = function()
+      require("core.matugen").setup()
     end,
   },
-  -- {
-  --   "RRethy/base16-nvim",
-  --   config = function()
-  --     require("core.matugen").setup()
-  --   end,
-  -- },
   -- {
   -- "nyoom-engineering/oxocarbon.nvim",
   -- Add in any other configuration;

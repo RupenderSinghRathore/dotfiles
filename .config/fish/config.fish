@@ -29,7 +29,12 @@ fish_add_path $HOME/.local/omarchy/bin
 fish_add_path $HOME/go/bin
 fish_add_path $HOME/.cargo/bin
 
-set -gx MANPAGER 'nvim +Man!'
+if set -q NVIM
+    set -gx MANPAGER 'bat -l man'
+else
+    set -gx MANPAGER 'nvim +Man!'
+end
+
 set -gx GTK_USE_PORTAL 0
 
 # set -gx GREENLIGHT_DB_DSN \
@@ -43,7 +48,7 @@ set -gx XDG_DATA_DIRS \
 
 set -gx QT_QPA_PLATFORMTHEME qt6ct
 
-# set -gx RUST_BACKTRACE 1
+set -gx RUST_BACKTRACE 1
 
 set -gx DEBUGINFOD_URLS "https://debuginfod.archlinux.org"
 
@@ -60,8 +65,8 @@ source ~/dotfiles/.config/fish/aliases.fish
 source ~/dotfiles/.config/fish/functions.fish
 
 # vim mode
-set -U fish_key_bindings fish_vi_key_bindings
-set -g fish_cursor_insert block
+# set -U fish_key_bindings fish_vi_key_bindings
+# set -g fish_cursor_insert block
 
 # binds
 bind -M insert \cp up-or-search

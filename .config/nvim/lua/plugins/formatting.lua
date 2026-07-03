@@ -88,7 +88,7 @@ return {
     conform.formatters.shfmt = {
       prepend_args = { "-i", "4" },
     }
-    vim.keymap.set({ "n", "v" }, "<leader>nf", function()
+    vim.keymap.set({ "n", "v" }, "<C-f>", function()
       conform.format({
         lsp_fallback = true,
         async = false,
