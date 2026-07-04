@@ -1,6 +1,7 @@
 return {
-  "ej-shafran/compile-mode.nvim",
-  version = "^5.0.0",
+  -- "ej-shafran/compile-mode.nvim",
+  -- version = "^5.0.0",
+  dir = "~/lunaar/projects/study/compile-mode.nvim",
   -- you can just use the latest version:
   -- branch = "latest",
   -- or the most up-to-date updates:
@@ -18,6 +19,7 @@ return {
       -- set this to fix tab completion in command mode:
       input_word_completion = true,
       recompile_no_fail = true,
+      max_lines = 1000,
       -- use_pseudo_terminal = true,
 
       -- to add ANSI escape code support, add:

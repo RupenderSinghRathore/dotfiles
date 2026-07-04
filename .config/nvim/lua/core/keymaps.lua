@@ -165,12 +165,12 @@ end, { desc = "smart terminal" })
 
 vim.keymap.set("n", "<C-Space>T", function()
   local cwd = vim.fn.getcwd()
-  vim.fn.jobstart({ "kitty" }, {
+  -- vim.fn.jobstart({ "env", "-u", "VIM", "-u", "VIMRUNTIME", "-u", "NVIM", "kitty" }, {
+  vim.fn.jobstart({ "env", "-u", "VIM", "-u", "VIMRUNTIME", "kitty" }, {
     cwd = cwd,
     detach = true,
   })
 end, { desc = "external terminal" })
-
 
 -- vim.api.nvim_set_keymap("t", "<C-[>", [[<C-\><C-n>]], opts)
 vim.api.nvim_set_keymap("t", "<C-Space>[", [[<C-\><C-n>]], desc("goto normal mode"))
