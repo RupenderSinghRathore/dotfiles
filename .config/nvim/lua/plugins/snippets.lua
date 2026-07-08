@@ -179,6 +179,28 @@ return {
           )
         end,
       })
+
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "cpp",
+        callback = function()
+          vim.keymap.set("n", "<leader><F1>", "<cmd>split | term<CR>imakec", { buffer = true })
+
+          vim.keymap.set("i", "<c-k>p", function()
+            ls.snip_expand(s("log", {
+              t('printf("'),
+              i(1, ""),
+              t('\\n"'),
+              i(2, ""),
+              t(");"),
+            }))
+          end, { buffer = true, desc = "Insert println snippet" })
+          -- vim.keymap.set(
+          --   "i",
+          --   "<c-k>e",
+          --   'if (ok == -1) {<CR>}<Esc>Oprintf("error: %s\\n", strerror(errno));<CR>return -1;'
+          -- )
+        end,
+      })
       vim.api.nvim_create_autocmd("FileType", {
         pattern = "html",
         callback = function()

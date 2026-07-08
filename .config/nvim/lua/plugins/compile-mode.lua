@@ -38,6 +38,7 @@ return {
         javascript = "node %",
         -- c = "clang -fsanitize=address -g -Iinclude -Wall % -o run && ./run",
         c = "gcc -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer main.c -o run && ./run",
+        cpp = "g++ -std=c++23 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer src/*.cpp -o run && ./run",
         java = "javac % && java %:t:r",
       },
     }

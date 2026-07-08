@@ -81,8 +81,23 @@ if vim.g.neovide then
   --------------------------------------------------------------------------------
   local opaque = 1.0
   local transparent = 0.85
-  vim.g.neovide_opacity = transparent
-  vim.g.neovide_normal_opacity = transparent
+  local default_opacity = transparent
+  vim.g.neovide_opacity = default_opacity
+  vim.g.neovide_normal_opacity = default_opacity
+  -- vim.g.neovide_floating_blur_amount_x = 2.0
+  -- vim.g.neovide_floating_blur_amount_y = 2.0
+  -- vim.g.neovide_floating_shadow = false -- optional, drop the drop-shadow if it looks off with transparency
+
+  -- vim.api.nvim_create_autocmd("CmdlineEnter", {
+  --   callback = function()
+  --     vim.o.winblend = 30
+  --   end,
+  -- })
+  -- vim.api.nvim_create_autocmd("CmdlineLeave", {
+  --   callback = function()
+  --     vim.o.winblend = 0
+  --   end,
+  -- })
 
   local function toggle_opacity()
     if vim.g.neovide_opacity == opaque then

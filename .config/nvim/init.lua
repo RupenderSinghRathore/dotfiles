@@ -39,7 +39,7 @@ require("lazy").setup({
   -- require("plugins.love"),
   require("plugins.yazi"),
   require("plugins.auto-session"),
-  require("plugins.image"),
+  -- require("plugins.image"),
   require("plugins.dap"),
   require("plugins.ai"),
   require("plugins.database"),

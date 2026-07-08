@@ -35,7 +35,6 @@ vim.keymap.set("n", "<leader>cp", "<cmd>pwd<CR>", silent_desc("pwd"))
 
 -- vim.keymap.set({ "n", "i" }, "<C-g>", "<cmd>pwd<CR>", { silent = true, desc = "pwd" })
 
-vim.keymap.set("n", "<Esc>", "<cmd>Noice dismiss<CR>", opts)
 -- vim.keymap.set("n", "<Esc>", "<cmd>echo ''<CR>", opts)
 
 --------------------------------------------------------------------------------
@@ -138,6 +137,7 @@ end, { desc = "Toggle terminal" })
 -- vim.keymap.set("n", "<leader>L", "<cmd>silent !alacritty -e lazygit &<CR>", opts)
 
 vim.keymap.set("t", "<C-m>", "<CR>", silent_desc("enter for all tui"))
+vim.keymap.set("t", "<C-[>", "<Esc>", silent_desc("esc for all tui"))
 
 vim.api.nvim_set_keymap("t", "<C-k>", [[<C-\><C-n><C-w>k]], desc("goto top split"))
 -- vim.api.nvim_set_keymap("t", "<C-q>", [[<C-\><C-n><cmd>bdelete!<CR>]], opts)
