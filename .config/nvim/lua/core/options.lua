@@ -110,11 +110,6 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     vim.api.nvim_buf_delete(ev.buf, { force = true })
   end,
 })
-vim.api.nvim_create_autocmd("VimLeavePre", {
-  callback = function()
-    require("auto-session").SaveSession()
-  end,
-})
 
 if vim.fn.executable("nvr") == 1 then
   vim.env.VISUAL = "nvr -cc split --remote-wait"
@@ -137,3 +132,6 @@ vim.api.nvim_create_user_command("Pydoc", function(opts)
   vim.bo.modified = false
   vim.bo.modifiable = false
 end, { nargs = 1 })
+
+vim.opt.conceallevel = 2
+vim.opt.concealcursor = "nc"

@@ -10,6 +10,14 @@ return {
         --     args = { "--format", "$FILENAME" },
         --     stdin = false, -- ktlint typically works with files, not stdin
         -- },
+        clang_format = {
+          prepend_args = {
+            "--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, UseTab: Never}",
+          },
+        },
+        shfmt = {
+          prepend_args = { "-i", "4" },
+        },
         ["markdown-toc"] = {
           condition = function(_, ctx)
             for _, line in ipairs(vim.api.nvim_buf_get_lines(ctx.buf, 0, -1, false)) do
@@ -85,9 +93,10 @@ return {
     --         "never",
     --     },
     -- }
-    conform.formatters.shfmt = {
-      prepend_args = { "-i", "4" },
-    }
+
+    -- conform.formatters.shfmt = {
+    --   prepend_args = { "-i", "4" },
+    -- }
     vim.keymap.set({ "n", "v" }, "<C-f>", function()
       conform.format({
         lsp_fallback = true,

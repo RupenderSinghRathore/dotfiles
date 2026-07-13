@@ -1,4 +1,4 @@
--- require("vim._core.ui2").enable({})
+require("vim._core.ui2").enable({})
 require("core.options")
 require("core.keymaps")
 require("core.tabs")
@@ -29,7 +29,7 @@ require("lazy").setup({
   require("plugins.auto-tag"),
   require("plugins.misc"),
   require("plugins.formatting"),
-  require("plugins.noice"),
+  require("plugins.cmdline"),
   -- require("plugins.cmdline"),
   require("plugins.scope"),
   -- require("plugins.codium"),
@@ -37,7 +37,8 @@ require("lazy").setup({
   -- require("plugins.git-fugitive"),
   require("plugins.lualine"),
   -- require("plugins.love"),
-  require("plugins.yazi"),
+  -- require("plugins.yazi"),
+  require("plugins.dired"),
   require("plugins.auto-session"),
   -- require("plugins.image"),
   require("plugins.dap"),

@@ -119,7 +119,7 @@ if vim.g.neovide then
   --------------------------------------------------------------------------------
   -- cursor and scroll animation
   --------------------------------------------------------------------------------
-  vim.g.neovide_cursor_animation_length = 0.100
+  vim.g.neovide_cursor_animation_length = 0.1
   vim.g.neovide_scroll_animation_length = 0.1
   vim.g.neovide_scroll_animation_far_lines = 1
 

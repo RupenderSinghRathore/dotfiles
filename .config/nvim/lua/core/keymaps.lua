@@ -35,7 +35,7 @@ vim.keymap.set("n", "<leader>cp", "<cmd>pwd<CR>", silent_desc("pwd"))
 
 -- vim.keymap.set({ "n", "i" }, "<C-g>", "<cmd>pwd<CR>", { silent = true, desc = "pwd" })
 
--- vim.keymap.set("n", "<Esc>", "<cmd>echo ''<CR>", opts)
+vim.keymap.set("n", "<Esc>", "<cmd>echo ''<CR>", opts)
 
 --------------------------------------------------------------------------------
 -- Sessionizer
@@ -102,7 +102,7 @@ end, { desc = "lazygit" })
 
 -- save file
 -- vim.keymap.set("n", "<leader>sa", "<cmd>w<CR>", silent_desc("save"))
-vim.keymap.set("n", "<C-s>", "<cmd>w<CR>", silent_desc("save"))
+vim.keymap.set("n", "<C-s>", "<cmd>silent w<CR>", silent_desc("save"))
 vim.keymap.set("n", "u", "<cmd>undo<CR>", silent_desc("undo"))
 vim.keymap.set("n", "<C-r>", "<cmd>redo<CR>", silent_desc("redo"))
 vim.keymap.set("n", "<leader>sq", "<cmd>wq<CR>", opts)
@@ -143,34 +143,22 @@ vim.api.nvim_set_keymap("t", "<C-k>", [[<C-\><C-n><C-w>k]], desc("goto top split
 -- vim.api.nvim_set_keymap("t", "<C-q>", [[<C-\><C-n><cmd>bdelete!<CR>]], opts)
 
 vim.keymap.set({ "n", "i", "v", "t" }, "<C-Space>t", function()
-  local buf_count = 0
-  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    local name = vim.api.nvim_buf_get_name(buf)
-    local buftype = vim.bo[buf].buftype
+  local count = 0
 
-    -- skip the default unnamed, empty, normal buffer
-    if not (name == "" and buftype == "") then
-      buf_count = buf_count + 1
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.bo[buf].buflisted and vim.bo[buf].buftype == "" then
+      count = count + 1
     end
   end
 
-  if buf_count > 0 then
-    vim.cmd("tabnew | terminal")
-  else
+  if count == 1 then
     vim.cmd("terminal")
+  else
+    vim.cmd("tabnew | terminal")
   end
 
   vim.cmd("startinsert")
 end, { desc = "smart terminal" })
-
-vim.keymap.set("n", "<C-Space>T", function()
-  local cwd = vim.fn.getcwd()
-  -- vim.fn.jobstart({ "env", "-u", "VIM", "-u", "VIMRUNTIME", "-u", "NVIM", "kitty" }, {
-  vim.fn.jobstart({ "env", "-u", "VIM", "-u", "VIMRUNTIME", "kitty" }, {
-    cwd = cwd,
-    detach = true,
-  })
-end, { desc = "external terminal" })
 
 -- vim.api.nvim_set_keymap("t", "<C-[>", [[<C-\><C-n>]], opts)
 vim.api.nvim_set_keymap("t", "<C-Space>[", [[<C-\><C-n>]], desc("goto normal mode"))
