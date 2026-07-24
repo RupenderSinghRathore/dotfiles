@@ -1,17 +1,17 @@
 * {
-    rose:                        #a48cf2;
-    foam:                        #04d1f9;
-    iris:                        #37f499;
-    pine:                        #00793e;
-    gold:                        #3305c6;
-    love:                        #f16c75;
+    rose:                        #7e9cd8;
+    foam:                        #c0a36e;
+    iris:                        #76946a;
+    pine:                        #21321a;
+    gold:                        #1a3f8a;
+    love:                        #c34043;
 
-    text-color:                  #ebfafa;
-    input-text-color:            #37f499;
+    text-color:                  #c8c093;
+    input-text-color:            #76946a;
 
-    background-color:            #212337d9;
-    background-color-elements:   #292e42;
+    background-color:            #1f1f28d9;
+    background-color-elements:   #2a2a37;
 
-    border-color:                #606b9d;
-    active:                      #37f499;
+    border-color:                #676785;
+    active:                      #76946a;
 }

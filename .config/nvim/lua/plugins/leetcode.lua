@@ -1,11 +1,11 @@
 return {
   "kawre/leetcode.nvim",
-  build = ":TSUpdate html", -- if you have `nvim-treesitter` installed
+  -- build = ":TSUpdate html", -- if you have `nvim-treesitter` installed
   cmd = "Leet",
   dependencies = {
     -- include a picker of your choice, see picker section for more details
-    "nvim-lua/plenary.nvim",
-    "MunifTanjim/nui.nvim",
+    -- "nvim-lua/plenary.nvim",
+    -- "MunifTanjim/nui.nvim",
   },
   keys = {
     { "<leader>lo", "<cmd>Leet open<CR>", desc = "open in browser" },
@@ -100,7 +100,7 @@ return {
     },
 
     ---@type lc.picker
-    picker = { provider = nil },
+    picker = { provider = "telescope" },
 
     -- hooks = {
     --   ---@type fun()[]

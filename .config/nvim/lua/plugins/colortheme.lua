@@ -44,26 +44,26 @@ return {
   --     vim.cmd([[colorscheme tokyonight]])
   --   end,
   -- },
-  {
-    "folke/tokyonight.nvim",
-    -- lazy = false,
-    -- priority = 1000,
-    opts = {
-      style = "night",
-      -- transparent = true,
-    },
-    -- config = function(_, opts)
-    --   require("tokyonight").setup(opts)
-    --   vim.cmd.colorscheme("tokyonight")
-    --
-    --   -- Toggle transparency
-    --   -- vim.keymap.set("n", "<leader>tT", function()
-    --   --   opts.transparent = not opts.transparent
-    --   --   require("tokyonight").setup(opts)
-    --   --   vim.cmd.colorscheme("tokyonight")
-    --   -- end, { desc = "Toggle tokyonight transparency" })
-    -- end,
-  },
+  -- {
+  --   "folke/tokyonight.nvim",
+  --   -- lazy = false,
+  --   -- priority = 1000,
+  --   opts = {
+  --     style = "moon",
+  --     -- transparent = true,
+  --   },
+  --   config = function(_, opts)
+  --     require("tokyonight").setup(opts)
+  --     vim.cmd.colorscheme("tokyonight")
+  --
+  --     -- Toggle transparency
+  --     -- vim.keymap.set("n", "<leader>tT", function()
+  --     --   opts.transparent = not opts.transparent
+  --     --   require("tokyonight").setup(opts)
+  --     --   vim.cmd.colorscheme("tokyonight")
+  --     -- end, { desc = "Toggle tokyonight transparency" })
+  --   end,
+  -- },
   {
     "RRethy/base16-nvim",
     priority = 1000,
@@ -72,10 +72,14 @@ return {
     end,
   },
   -- {
-  -- "nyoom-engineering/oxocarbon.nvim",
-  -- Add in any other configuration;
-  --   event = foo,
-  --   config = bar
+  --   "nyoom-engineering/oxocarbon.nvim",
+  --
+  --   config = function()
+  --     -- require("").setup(opts)
+  --     vim.cmd.colorscheme("oxocarbon")
+  --     -- Add in any other configuration;
+  --     -- event = foo,
+  --     -- config = bar
   --   end,
   -- },
   -- {

@@ -28,6 +28,7 @@ return {
     ---@type render.md.UserConfig
     opts = {
       enabled = false,
+      file_types = { "markdown", "python" },
       render_modes = { "n", "i", "v", "V", "c" }, -- Enable in all common modes
       completions = {
         lsp = { enabled = true },
@@ -35,11 +36,17 @@ return {
       anti_conceal = {
         enabled = false,
       },
-    },
-    latex = {
-      enabled = true,
-      converter = { "latex2text", "utftex" }, -- Try 'latex2text' first (Python-based, often better for fractions/complex expr)
-      -- Other options: position = 'center', top_pad = 0, etc.
+      latex = {
+        enabled = true,
+        converter = { "latex2text", "utftex" }, -- Try 'latex2text' first (Python-based, often better for fractions/complex expr)
+        -- Other options: position = 'center', top_pad = 0, etc.
+      },
+      code = {
+        enabled = true,
+        sign = false,
+        width = "block",
+        right_pad = 1,
+      },
     },
     keys = {
       { "<leader>mt", "<cmd>RenderMarkdown toggle<CR>" },
@@ -61,9 +68,9 @@ return {
     dependencies = {
       -- You can choose one of the following pickers
       "nvim-telescope/telescope.nvim",
-      "ibhagwan/fzf-lua",
-      "echasnovski/mini.pick",
-      "folke/snacks.nvim",
+      -- "ibhagwan/fzf-lua",
+      -- "echasnovski/mini.pick",
+      -- "folke/snacks.nvim",
     },
   },
 }

@@ -144,14 +144,23 @@ vim.api.nvim_set_keymap("t", "<C-k>", [[<C-\><C-n><C-w>k]], desc("goto top split
 
 vim.keymap.set({ "n", "i", "v", "t" }, "<C-Space>t", function()
   local count = 0
+  local file_bufs = {}
 
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
     if vim.bo[buf].buflisted and vim.bo[buf].buftype == "" then
-      count = count + 1
+      table.insert(file_bufs, buf)
     end
   end
 
-  if count == 1 then
+  local reuse_current = false
+
+  if #file_bufs == 1 then
+    local buf = file_bufs[1]
+
+    reuse_current = vim.api.nvim_buf_get_name(buf) == "" and not vim.bo[buf].modified
+  end
+
+  if reuse_current then
     vim.cmd("terminal")
   else
     vim.cmd("tabnew | terminal")
@@ -159,6 +168,15 @@ vim.keymap.set({ "n", "i", "v", "t" }, "<C-Space>t", function()
 
   vim.cmd("startinsert")
 end, { desc = "smart terminal" })
+
+vim.keymap.set("n", "<C-Space>T", function()
+  local cwd = vim.fn.getcwd()
+  -- vim.fn.jobstart({ "env", "-u", "VIM", "-u", "VIMRUNTIME", "-u", "NVIM", "kitty" }, {
+  vim.fn.jobstart({ "env", "-u", "VIM", "-u", "VIMRUNTIME", "kitty" }, {
+    cwd = cwd,
+    detach = true,
+  })
+end, { desc = "external terminal" })
 
 -- vim.api.nvim_set_keymap("t", "<C-[>", [[<C-\><C-n>]], opts)
 vim.api.nvim_set_keymap("t", "<C-Space>[", [[<C-\><C-n>]], desc("goto normal mode"))

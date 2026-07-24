@@ -1,33 +1,33 @@
 # Colors (Noctalia)
 
 [colors.bright]
-black = '#7081d0'
-blue = '#a48cf2'
-cyan = '#66e4fd'
-green = '#69f8b3'
-magenta = '#fd92ce'
-red = '#f16c75'
-white = '#ffffff'
-yellow = '#f1fc79'
+black = '#727169'
+blue = '#7fb4ca'
+cyan = '#7aa89f'
+green = '#98bb6c'
+magenta = '#938aa9'
+red = '#e82424'
+white = '#dcd7ba'
+yellow = '#e6c384'
 
 [colors.cursor]
-cursor = '#f8f8f2'
-text = '#37f499'
+cursor = '#c8c093'
+text = '#1f1f28'
 
 [colors.normal]
-black = '#21222c'
-blue = '#9071f4'
-cyan = '#04d1f9'
-green = '#37f499'
-magenta = '#f265b5'
-red = '#f9515d'
-white = '#ebfafa'
-yellow = '#e9f941'
+black = '#090618'
+blue = '#7e9cd8'
+cyan = '#6a9589'
+green = '#76946a'
+magenta = '#957fb8'
+red = '#c34043'
+white = '#c8c093'
+yellow = '#c0a36e'
 
 [colors.primary]
-background = '#212337'
-foreground = '#ebfafa'
+background = '#1f1f28'
+foreground = '#dcd7ba'
 
 [colors.selection]
-background = '#bf4f8e'
-text = '#ebfafa'
+background = '#2d4f67'
+text = '#c8c093'

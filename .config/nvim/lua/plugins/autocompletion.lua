@@ -11,9 +11,10 @@ return {
 
     -- use a release tag to download pre-built binaries
     version = "2.*",
-    build = function()
-      require("blink.cmp").build():pwait()
-    end,
+    build = "cargo build --release",
+    -- build = function()
+    --   require("blink.cmp").build():pwait()
+    -- end,
     -- AND/OR build from source
     -- build = 'cargo build --release',
     -- If you use nix, you can build from source with:
