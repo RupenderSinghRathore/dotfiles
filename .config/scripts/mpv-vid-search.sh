@@ -22,7 +22,7 @@ done
 chosen_short=$(
     printf '%s\n' "${display_list[@]}" |
         # rofi -dmenu -i -p -normal-window "Select file:"
-        rofi -dmenu -i -p "Select file:" -theme "$HOME/dotfiles/.config/rofi/config-mpv.rasi"
+        rofi -dmenu -i
 )
 
 # Exit if no selection

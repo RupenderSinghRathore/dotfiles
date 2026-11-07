@@ -1,61 +1,54 @@
-// @import "~/dotfiles/.config/rofi/colors.rasi"
-@import "~/dotfiles/.config/rofi/theme.rasi"
+@import "~/dotfiles/.config/rofi/noctalia.rasi"
 @import "~/dotfiles/.config/rofi/font.rasi"
 
 // General Configurations
 configuration {
-	modi: "drun,run,filebrowser,window";
+    modi: "drun,run,filebrowser,window";
     display-drun: "APPS";
     display-run: "RUN";
     display-filebrowser: "FILES";
     display-window: "WINDOW";
-	drun-display-format: "{name}";
-	// window-format: "{w} · {c} · {t}";
-	case-sensitive: false;
-	normalize-match: true;
+    drun-display-format: "{name}";
+    case-sensitive: false;
+    normalize-match: true;
     show-icons: true;
-    // font: "SauceCodePro Nerd Font 15";
-	// Matching setting
-	matching: "normal";
-	tokenize: true;
+    matching: "normal";
+    tokenize: true;
 
-	// Drun settings
-	drun-categories: "";
-	drun-match-fields: "name,generic,exec,categories,keywords";
-	drun-display-format: "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
-	drun-show-actions: false;
-	drun-url-launcher: "xdg-open";
-	drun-use-desktop-cache: false;
-	drun-reload-desktop-cache: false;
-	drun {
-		parse-user:   true;
-		parse-system: true;
+    // Drun settings
+    drun-categories: "";
+    drun-match-fields: "name,generic,exec,categories,keywords";
+    drun-display-format: "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
+    drun-show-actions: false;
+    drun-url-launcher: "xdg-open";
+    drun-use-desktop-cache: false;
+    drun-reload-desktop-cache: false;
+    drun {
+        parse-user:    true;
+        parse-system: true;
     }
 
-	// Run settings
-	run-command: "{cmd}";
-	run-list-command: "";
-	run-shell-command: "{terminal} -e {cmd}";
+    // Run settings
+    run-command: "{cmd}";
+    run-list-command: "";
+    run-shell-command: "{terminal} -e {cmd}";
 
-	// Fallback Icon
-	run,drun {
-		fallback-icon: "application-x-addon";
-	}
+    run,drun {
+        fallback-icon: "application-x-addon";
+    }
 
-	// Window switcher settings
-	window-match-fields: "title,class,role,name,desktop";
-	window-command: "wmctrl -i -R {window}";
-	window-format: "{w} - {c} - {t:0}";
-	window-thumbnail: false;
+    // Window switcher settings
+    window-match-fields: "title,class,role,name,desktop";
+    window-command: "wmctrl -i -R {window}";
+    window-format: "{w} - {c} - {t:0}";
+    window-thumbnail: false;
 
-	// History and Sorting 
-	disable-history: false;
-	sorting-method: "normal";
-	max-history-size: 25;
+    disable-history: false;
+    sorting-method: "normal";
+    max-history-size: 25;
 
-	// File browser settings
     filebrowser {
-	  directory: "$HOME";
+      directory: "$HOME";
       directories-first: true; 
       sorting-method: "name";
     }
@@ -68,32 +61,31 @@ window {
     location:                    center;
     anchor:                      center;
     fullscreen:                  false;
+    width:                       60%;
     x-offset:                    0px;
     y-offset:                    0px;
-    padding:                     0px;
+    padding:                     12px;
     enabled:                     true;
-    // border:                      5px solid;
-    // border-radius:               12px;
+    border:                      3px;
+    border-radius:               8px;
     cursor:                      "default";
-    border-color:                @border-color;
-    background-color:            @background-color;
+    border-color:                @border;
+    background-color:            @bg;
+    text-color:                  @fg;
 }
 
 // Main box
 mainbox {
     enabled:                     true;
-    spacing:                     10px;
+    spacing:                     8px;
     background-color:            transparent;
-    // border-radius:               12px;
     orientation:                 vertical;
-    // children:                    [ "imagebox", "listview" ];
-    // children:                    [ "inputbar", "listview", "mode-switcher" ];}
-    children:                    [ "inputbar", "listview" ];}
+    children:                    [ "inputbar", "listview" ];
+}
 
 imagebox {
     padding:                     10px;
     background-color:            transparent;
-    // background-image:            url("~/.cache/wallpaper/blurred_wallpaper.jpg", height);
     orientation:                 vertical;
     children:                    [ "inputbar", "dummy", "mode-switcher" ];
 }
@@ -105,53 +97,56 @@ dummy {
 // Search bar
 inputbar {
     enabled:                     true;
-    spacing:                     10px;
-    padding:                     15px;
-    // border-radius:               12px;
-    // border:                      2px 2px 2px 2px;
-    // border-color:                @love;
-    background-color:            @background-color-elements;
+    spacing:                     8px;
+    padding:                     8px 10px;
+    border-radius:               6px;
+    background-color:            @bg-alt;
+    text-color:                  @fg;
     children:                    [ "textbox-prompt-colon", "entry" ];
 }
+
 textbox-prompt-colon {
     enabled:                     true;
     expand:                      false;
     str:                         " ";
     background-color:            transparent;
-    text-color:                  @input-text-color;
+    text-color:                  @fg;
 }
+
 entry {
     enabled:                     true;
     background-color:            transparent;
-    text-color:                  @input-text-color;
+    text-color:                  @fg;
     cursor:                      text;
     placeholder:                 "Search";
-    placeholder-color:           @input-text-color;
+    placeholder-color:           @fg;
 }
 
 // Mode-switcher
-mode-switcher{
+mode-switcher {
     enabled:                     true;
     spacing:                     10px;
     background-color:            transparent;
-    text-color:                  @text-color;
+    text-color:                  @fg;
 }
+
 button {
     padding:                     8px;
     border-radius:               30px;
-    background-color:            @background-color-elements;
+    background-color:            @bg-alt;
     text-color:                  inherit;
     cursor:                      pointer;
 }
+
 button selected {
-    background-color:            @background-color-elements;
-    text-color:                  @love;
+    background-color:            @accent;
+    text-color:                  @accent-fg;
 }
 
 // List-view
 listview {
     enabled:                     true;
-    lines:                       6;
+    lines:                       8;
     cycle:                       true;
     dynamic:                     true;
     scrollbar:                   false;
@@ -159,8 +154,8 @@ listview {
     fixed-height:                true;
     border:                      0px solid;
     fixed-columns:               true;
-    padding:                     10px;
-    spacing:                     20px;
+    padding:                     4px;
+    spacing:                     4px;
     background-color:            transparent;
     cursor:                      "default";
 }
@@ -169,38 +164,44 @@ listview {
 element {
     enabled:                     true;
     spacing:                     10px;
-    padding:                     10px;
-    border-radius:               12px;
+    padding:                     8px 10px;
+    border-radius:               6px;
     background-color:            transparent;
-    text-color:                  @text-color;
+    text-color:                  @fg;
     cursor:                      pointer;
 }
+
 element.normal.normal {
-    background-color: transparent;
-    text-color: @text-color;
-}
-element.alternate.normal {
-    background-color: transparent;
-    text-color: @text-color;
-}
-element normal.active {
-    background-color:            @active;
-    text-color:                  inherit;
-}
-element selected.normal {
-    // background-color:            @background-color-elements;
     background-color:            transparent;
-    text-color:                  @love;
+    text-color:                  @fg;
 }
+
+element.alternate.normal {
+    background-color:            transparent;
+    text-color:                  @fg;
+}
+
+element normal.active {
+    background-color:            @accent;
+    text-color:                  @accent-fg;
+}
+
+element selected.normal {
+    background-color:            @accent;
+    text-color:                  @accent-fg;
+}
+
 element selected.active {
-    background-color:            @active;
-    text-color:                  inherit;
+    background-color:            @accent;
+    text-color:                  @accent-fg;
 }
+
 element-icon {
     background-color:            transparent;
     size:                        32px;
     cursor:                      inherit;
 }
+
 element-text {
     background-color:            transparent;
     text-color:                  inherit;
@@ -208,22 +209,28 @@ element-text {
     vertical-align:              0.5;
     horizontal-align:            0.0;
 }
-//
+
 // Message
 message {
-    background-color:            transparent;
+    background-color:            @bg-alt;
     border:                      0px solid;
+    border-radius:               6px;
+    padding:                     8px;
+    text-color:                  @fg;
 }
+
 textbox {
     padding:                     10px;
     border-radius:               12px;
-    background-color:            @background-color-elements;
-    text-color:                  @text-color;
+    background-color:            @bg-alt;
+    text-color:                  @fg;
     vertical-align:              0.5;
     horizontal-align:            0.0;
 }
+
 error-message {
     padding:                     10px;
     background-color:            transparent;
-    text-color:                  @text-color;
+    text-color:                  @fg;
 }
+

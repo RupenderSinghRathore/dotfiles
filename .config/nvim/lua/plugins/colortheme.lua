@@ -68,9 +68,20 @@ return {
     "RRethy/base16-nvim",
     priority = 1000,
     config = function()
-      require("core.matugen").setup()
+      require("matugen").setup()
     end,
   },
+  -- example lazy.nvim install setup
+  -- {
+  --   "slugbyte/lackluster.nvim",
+  --   lazy = false,
+  --   priority = 1000,
+  --   init = function()
+  --     vim.cmd.colorscheme("lackluster")
+  --     -- vim.cmd.colorscheme("lackluster-hack") -- my favorite
+  --     -- vim.cmd.colorscheme("lackluster-mint")
+  --   end,
+  -- },
   -- {
   --   "nyoom-engineering/oxocarbon.nvim",
   --

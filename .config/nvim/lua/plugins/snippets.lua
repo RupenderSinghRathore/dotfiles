@@ -1,10 +1,16 @@
 return {
   {
     "L3MON4D3/LuaSnip",
-    -- event = "InsertEnter", -- load LuaSnip when you start inserting text
-    event = { "BufReadPre", "BufNewFile" },
+    -- lazy = false,
+    event = "InsertEnter", -- load LuaSnip when you start inserting text
+    dependencies = {
+      "rafamadriz/friendly-snippets",
+    },
     config = function()
       local ls = require("luasnip")
+      require("luasnip.loaders.from_vscode").lazy_load()
+      -- require("luasnip.loaders.from_vscode").load()
+
       -- some shorthands...
       local s = ls.snippet
       -- local sn = ls.snippet_node
@@ -27,7 +33,18 @@ return {
       -- local conds_expand = require("luasnip.extras.conditions.expand")
 
       -- vim.keymap.del("i", "<c-k>", { buffer = true })
-      pcall(vim.keymap.del, "i", "<C-K>", { buffer = true })
+
+      -- pcall(vim.keymap.del, "i", "<C-K>", { buffer = true })
+
+      vim.keymap.set("i", "{K", function()
+        ls.snip_expand(s("brace", {
+          t({ "{", "\t" }),
+          i(1, ""),
+          t({ "", "} " }),
+          i(2, ""),
+        }))
+      end, { desc = "insert braces" })
+
       -- Rust
       vim.api.nvim_create_autocmd("FileType", {
 
@@ -172,6 +189,25 @@ return {
               t(");"),
             }))
           end, { buffer = true, desc = "Insert println snippet" })
+
+          vim.keymap.set("i", "<c-k>,", function()
+            ls.snip_expand(s("include", {
+              t("#include <"),
+              i(1, ""),
+              t(">"),
+              i(2, ""),
+            }))
+          end, { buffer = true, desc = "Include sys" })
+
+          vim.keymap.set("i", "<c-k>'", function()
+            ls.snip_expand(s("include", {
+              t('#include "'),
+              i(1, ""),
+              t('"'),
+              i(2, ""),
+            }))
+          end, { buffer = true, desc = "Include local" })
+
           vim.keymap.set(
             "i",
             "<c-k>e",
@@ -187,13 +223,42 @@ return {
 
           vim.keymap.set("i", "<c-k>p", function()
             ls.snip_expand(s("log", {
-              t('printf("'),
+              t('std::println("'),
               i(1, ""),
-              t('\\n"'),
+              t('"'),
               i(2, ""),
               t(");"),
             }))
           end, { buffer = true, desc = "Insert println snippet" })
+
+          vim.keymap.set("i", "<c-k>v", function()
+            ls.snip_expand(s("log", {
+              t("std::vector<"),
+              i(1, ""),
+              t("> "),
+              i(2, ""),
+              t(";"),
+            }))
+          end, { buffer = true, desc = "Insert println snippet" })
+
+          vim.keymap.set("i", "<c-k>,", function()
+            ls.snip_expand(s("include", {
+              t("#include <"),
+              i(1, ""),
+              t(">"),
+              i(2, ""),
+            }))
+          end, { buffer = true, desc = "Include sys" })
+
+          vim.keymap.set("i", "<c-k>'", function()
+            ls.snip_expand(s("include", {
+              t('#include "'),
+              i(1, ""),
+              t('"'),
+              i(2, ""),
+            }))
+          end, { buffer = true, desc = "Include local" })
+
           -- vim.keymap.set(
           --   "i",
           --   "<c-k>e",
@@ -205,6 +270,12 @@ return {
         pattern = "html",
         callback = function()
           vim.keymap.set("n", "<leader>r", "<cmd>!xdg-open %<CR>", { buffer = true })
+          vim.keymap.set("i", "!", function()
+            vim.schedule(function()
+              require("blink.cmp").show()
+            end)
+            return "!"
+          end, { expr = true, desc = "Insert ! and trigger completion" })
 
           -- vim.keymap.set("n", "<leader><F1>", "{{% block  %}}{{% endblock %}}<Esc>Fk;la")
         end,

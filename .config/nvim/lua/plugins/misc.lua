@@ -40,6 +40,15 @@ return {
     "folke/todo-comments.nvim",
     event = { "BufReadPre", "BufNewFile" },
     -- event = "VimEnter",
+
+    --  FIX
+    --  TODO
+    --  HACK
+    --  WARN
+    --  PERF
+    --  NOTE
+    --  TEST
+
     dependencies = { "nvim-lua/plenary.nvim" },
     opts = { signs = false },
   },

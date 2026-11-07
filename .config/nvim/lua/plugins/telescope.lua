@@ -64,6 +64,7 @@ return {
       "vgcore*",
       "run$",
       "bin_",
+      "build",
       ".cache/",
       -- "Hakurei_Shrine",
       "Session.vim",

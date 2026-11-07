@@ -2,6 +2,9 @@
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Input
 
 input {
+    focus-follows-mouse // Automatically focus windows under the mouse pointer
+    workspace-auto-back-and-forth // Enable workspace back & forth switching
+
     keyboard {
         xkb {
             //If you want to overwrite your keyboard layout,
@@ -25,6 +28,14 @@ input {
         //accel-speed 0.0
     }
 
-    focus-follows-mouse // Automatically focus windows under the mouse pointer
-    workspace-auto-back-and-forth // Enable workspace back & forth switching
+    tablet {
+        // Map the tablet to your specific monitor output so absolute coordinates match the screen
+        map-to-output "eDP-1"
+        
+        // DO NOT use map-to-focused-window here, as it traps tablet input inside the active window
+        // // map-to-focused-window 
+
+        // Optional settings if needed:
+        // left-handed
+    }
 }

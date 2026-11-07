@@ -12,7 +12,7 @@ return {
         -- },
         clang_format = {
           prepend_args = {
-            "--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, UseTab: Never}",
+            "--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, UseTab: Never, ColumnLimit: 80, AlignAfterOpenBracket: BlockIndent, BinPackParameters: false, BinPackArguments: false, Cpp11BracedListStyle: true, AlwaysBreakAfterReturnType: None, PenaltyReturnTypeOnItsOwnLine: 1000, AllowShortIfStatementsOnASingleLine: WithoutElse}",
           },
         },
         shfmt = {
@@ -43,8 +43,8 @@ return {
         rust = { "rustfmt" },
         sql = { "pg_format" },
         c = { "clang_format" },
-        cpp = { "clang_format" },
         sh = { "shfmt" },
+        cpp = { "clang_format" },
         zsh = { "shfmt" },
         -- conf = { "shfmt" },
         java = { "astyle" },
@@ -104,6 +104,6 @@ return {
         timeout_ms = 1000,
       })
       vim.cmd("silent w")
-    end, { desc = "Format whole file or range (in visual mode) with" })
+    end, { desc = "Format whole file or range (in visual mode)" })
   end,
 }

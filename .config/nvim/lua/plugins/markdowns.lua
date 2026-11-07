@@ -73,4 +73,47 @@ return {
       -- "folke/snacks.nvim",
     },
   },
+  {
+    "jbyuki/nabla.nvim",
+    -- NOTE: Install tree-sitter-cli from Mason
+    dependencies = {
+      "nvim-neo-tree/neo-tree.nvim",
+      "williamboman/mason.nvim",
+    },
+    lazy = true,
+
+    config = function()
+      -- require("nvim-treesitter.configs").setup({
+      --   ensure_installed = { "latex" },
+      --   auto_install = true,
+      --   sync_install = false,
+      -- })
+      local parsers = { "latex", "markdown", "markdown_inline" }
+      local ok, configs = pcall(require, "nvim-treesitter.configs")
+      if ok then
+        -- old `master` branch
+        configs.setup({ ensure_installed = parsers, auto_install = true })
+      else
+        -- new `main` branch
+        require("nvim-treesitter").install(parsers)
+      end
+    end,
+
+    keys = function()
+      return {
+        {
+          "<leader>p",
+          ':lua require("nabla").popup()<cr>',
+          desc = "NablaPopUp",
+        },
+        -- {
+        --   "<leader>mm",
+        --   function()
+        --     require("nabla").toggle_virt({ autogen = true })
+        --   end,
+        --   desc = "Nabla inline toggle",
+        -- },
+      }
+    end,
+  },
 }

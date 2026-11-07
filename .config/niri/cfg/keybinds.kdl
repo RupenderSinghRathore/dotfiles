@@ -9,6 +9,15 @@ binds {
     Mod+N hotkey-overlay-title="Neovim" {
         spawn-sh "/home/kami-sama/.local/omarchy/bin/niri-launch-or-focus neovide"
     }
+    Mod+d hotkey-overlay-title="Xournal" {
+        spawn-sh "xournalpp"
+    }
+    Mod+Shift+d hotkey-overlay-title="Xournal" {
+        spawn-sh "/home/kami-sama/.local/omarchy/bin/niri-launch-or-focus xournalpp"
+    }
+    Mod+C hotkey-overlay-title="calculator" {
+        spawn-sh "/home/kami-sama/.local/omarchy/bin/niri-launch-or-focus kcalc"
+    }
     Mod+Shift+N hotkey-overlay-title="Neovim" {
         // spawn-sh "kitty --class 'nvim' -e nvim"
         spawn-sh "neovide"
@@ -38,7 +47,7 @@ binds {
     }
     Alt+M hotkey-overlay-title="Emoji" {
         // spawn "rofimoji"
-        spawn-sh "qs -c noctalia-shell ipc call launcher emoji"
+        spawn-sh "noctalia msg panel-toggle launcher \"/emo \""
     }
     Mod+Shift+K hotkey-overlay-title="Open a Terminal: kitty" {
         spawn "kitty"
@@ -46,23 +55,22 @@ binds {
 
     // Spotify controls
     Mod+S allow-when-locked=true {
-        spawn-sh "playerctl --player=spotify,ncspot,spotube,Blanket play-pause"
+        spawn-sh "playerctl --player=spotify,limusic play-pause"
     }
     Mod+Up allow-when-locked=true {
-        // spawn-sh "playerctl --player=spotify,ncspot,spotube volume 0.05+ || qs -c noctalia-shell ipc call volume increase"
-        // spawn-sh "playerctl -l | grep -q spotube && qs -c noctalia-shell ipc call volume increase || playerctl --player=spotify,ncspot volume 0.05+"    
-        spawn-sh "playerctl --player=spotify,ncspot,Blanket volume 0.05+"    
+        spawn-sh "playerctl --player=spotify volume 0.05+"    
+        // spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
     }
+
     Mod+Down allow-when-locked=true {
-        // spawn-sh "playerctl --player=spotify,ncspot,spotube volume 0.05- || qs -c noctalia-shell ipc call volume decrease"
-        // spawn-sh "playerctl -l | grep -q spotube && qs -c noctalia-shell ipc call volume decrease || playerctl --player=spotify,ncspot volume 0.05-"
-        spawn-sh "playerctl --player=spotify,ncspot,Blanket volume 0.05-"    
+        spawn-sh "playerctl --player=spotify volume 0.05-"    
+        // spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     }
     Mod+Right allow-when-locked=true {
-        spawn-sh "playerctl --player=spotify,ncspot,spotube next"
+        spawn-sh "playerctl --player=spotify,ncspot,spotube,limusic next"
     }
     Mod+Left allow-when-locked=true {
-        spawn-sh "playerctl --player=spotify,ncspot,spotube previous"
+        spawn-sh "playerctl --player=spotify,ncspot,spotube,limusic previous"
     }
     // Floating windows
     // Alt+B hotkey-overlay-title="Bluetooth" { spawn-sh "alacritty --class popup -e /usr/bin/bluetui"; }
@@ -70,10 +78,11 @@ binds {
         spawn-sh "/home/kami-sama/.local/omarchy/bin/niri-toggle-app popup alacritty --class popup -e bluetui"
     }
     Alt+I hotkey-overlay-title="Wifi" { 
-        spawn-sh "qs -c noctalia-shell ipc call network togglePanel"
+        spawn-sh "noctalia msg panel-toggle control-center network"
+
     }
-    Alt+A hotkey-overlay-title="Window Switcher" { 
-        spawn-sh "qs -c noctalia-shell ipc call launcher windows"
+    Super+A hotkey-overlay-title="Window Switcher" { 
+        spawn-sh "noctalia msg panel-toggle launcher"
     }
 
     // scripts
@@ -94,7 +103,7 @@ binds {
     }
     Alt+Ctrl+L hotkey-overlay-title="Toggle locking" {
         // spawn-sh "/home/kami-sama/.local/omarchy/bin/niri-toggle-idle"
-        spawn-sh "qs -c noctalia-shell ipc call idleInhibitor toggle"
+        spawn-sh "noctalia msg caffeine-toggle"
     }
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null {
         spawn-sh "pkill orca || exec orca"
@@ -399,75 +408,67 @@ binds {
     //     spawn "dms" "ipc" "call" "spotlight" "toggle"
     // }
     Super+X hotkey-overlay-title="Clipboard Manager" {
-        spawn-sh "qs -c noctalia-shell ipc call launcher clipboard"
+        spawn-sh "noctalia msg panel-toggle clipboard"
     }
     // SUPER+Shift+M hotkey-overlay-title="Task Manager" {
     //     spawn-sh "qs -c noctalia-shell ipc call bar toggle"
     // }
     Alt+S hotkey-overlay-title="Settings" {
-        spawn-sh "qs -c noctalia-shell ipc call settings toggle"
+        // spawn-sh "qs -c noctalia-shell ipc call settings toggle"
+        spawn-sh "noctalia msg settings-open"
     }
     Mod+Escape hotkey-overlay-title="Power" {
-        spawn-sh "qs -c noctalia-shell ipc call sessionMenu toggle"
+        spawn-sh "noctalia msg panel-toggle session"
     }
     SUPER+Return hotkey-overlay-title="Control Centre" {
-        spawn-sh "qs -c noctalia-shell ipc call controlCenter toggle"
+        spawn-sh "noctalia msg panel-toggle control-center"
     }
-    SUPER+N hotkey-overlay-title="Notification Center" {
-        // spawn "dms" "ipc" "call" "notifications" "toggle"
-        spawn-sh "qs -c noctalia-shell ipc call notifications toggleHistory"
-    }
-    SUPER+shift+N hotkey-overlay-title="Dismiss Notification" {
-// -        spawn "dms" "ipc" "call" "notifications" "clearAll"
-        spawn-sh "qs -c noctalia-shell ipc call notifications toggleHistory"
-    }
-    SUPER+Ctrl+N hotkey-overlay-title="Dismiss Notification" {
-// -        spawn "dms" "ipc" "call" "notifications" "clearAll"
-        spawn-sh "qs -c noctalia-shell ipc call notifications toggleDND"
+    // Alt+N hotkey-overlay-title="Notification Center" {
+    //     spawn-sh "noctalia msg notification-show"
+    // }
+    Alt+Ctrl+N hotkey-overlay-title="DND Notifications" {
+        spawn-sh "noctalia msg notification-dnd-toggle"
     }
     SUPER+Comma hotkey-overlay-title="Dismiss Notification" {
-// -        spawn "dms" "ipc" "call" "notifications" "clearAll"
-        spawn-sh "qs -c noctalia-shell ipc call notifications dismissAll"
+        spawn-sh "noctalia msg notification-clear-active"
     }
     Mod+Shift+Y hotkey-overlay-title="Browse Wallpapers" {
-         // spawn "dms" "ipc" "call" "dankdash" "wallpaper"
-        spawn-sh "qs -c noctalia-shell ipc call wallpaper toggle"
-    }
-    Alt+Shift+N hotkey-overlay-title="Notepad" {
-        spawn-sh "qs -c noctalia-shell ipc call notepad toggle"
+        spawn-sh "noctalia msg panel-toggle wallpaper"
     }
     SUPER+Ctrl+L hotkey-overlay-title="Lock Screen" {
-        spawn-sh "qs -c noctalia-shell ipc call lockScreen lock"
+        spawn-sh "noctalia msg session lock"
     }
     Mod+Ctrl+N hotkey-overlay-title="Toggle nightmode" {
-        // spawn "dms" "ipc" "call" "night" "toggle"
-        spawn-sh "qs -c noctalia-shell ipc call nightLight toggle"
+        spawn-sh "noctalia msg nightlight-toggle"
     }
     Mod+Ctrl+T hotkey-overlay-title="System Moniter" {
-        spawn-sh "qs -c noctalia-shell ipc call systemMonitor toggle"
+        spawn-sh "noctalia msg panel-toggle control-center system"
     }
     Mod+J allow-when-locked=true hotkey-overlay-title="Toggle Bar" {
-        spawn-sh "qs -c noctalia-shell ipc call bar toggle"
+        spawn-sh "noctalia msg bar-toggle"
     }
-    Mod+C allow-when-locked=true hotkey-overlay-title="Calendar" {
-        spawn-sh "qs -c noctalia-shell ipc call calendar toggle"
+    Mod+Ctrl+J allow-when-locked=true hotkey-overlay-title="Toggle Desktop widget" {
+        spawn-sh "noctalia msg desktop-widgets-toggle"
+    }
+
+    Super+Shift+C allow-when-locked=true hotkey-overlay-title="Calendar" {
+        spawn-sh "noctalia msg panel-toggle control-center calendar"
     }
     Mod+Slash hotkey-overlay-title="Toggle niri Keybinds" {
-        // spawn "dms" "ipc" "call" "keybinds" "toggle" "niri"
         show-hotkey-overlay
     }
     // Audio
     XF86AudioRaiseVolume allow-when-locked=true {
-        spawn-sh "qs -c noctalia-shell ipc call volume increase"
+        spawn-sh "noctalia msg volume-up"
     }
     XF86AudioLowerVolume allow-when-locked=true {
-        spawn-sh "qs -c noctalia-shell ipc call volume decrease"
+        spawn-sh "noctalia msg volume-down"
     }
     XF86AudioMute allow-when-locked=true {
-        spawn-sh "qs -c noctalia-shell ipc call volume muteOutput"
+        spawn-sh "noctalia msg volume-mute"
     }
     XF86AudioMicMute allow-when-locked=true {
-        spawn-sh "qs -c noctalia-shell ipc call volume muteInput"
+        spawn-sh "noctalia msg mic-mute"
     }
     XF86AudioNext allow-when-locked=true {
         spawn-sh "playerctl next"
@@ -483,10 +484,10 @@ binds {
     }
     // BL
     XF86MonBrightnessUp allow-when-locked=true {
-        spawn-sh "qs -c noctalia-shell ipc call brightness increase"
+        spawn-sh "noctalia msg brightness-up"
     }
     XF86MonBrightnessDown allow-when-locked=true {
-        spawn-sh "qs -c noctalia-shell ipc call brightness decrease"
+        spawn-sh "noctalia msg brightness-down"
     }
 }
 // recent-windows {

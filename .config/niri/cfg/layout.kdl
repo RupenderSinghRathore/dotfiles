@@ -21,7 +21,7 @@
         off
 
         // How many logical pixels the ring extends out from the windows.
-        width 1
+        // width 3
 
         // Colors can be set in a variety of ways:
         // - CSS named colors: "red"
@@ -29,13 +29,13 @@
         // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
 
         // Color of the ring on the active monitor.
-        active-color "#7fc8ff"
+        // active-color "#7fc8ff"
 
         // Color of the ring on inactive monitors.
         //
         // The focus ring only draws around the active window, so the only place
         // where you can see its inactive-color is on other monitors.
-        inactive-color "#505050"
+        // inactive-color "#505050"
 
         // You can also use gradients. They take precedence over solid colors.
         // Gradients are rendered the same as CSS linear-gradient(angle, from, to).
@@ -59,12 +59,12 @@
         // If you enable the border, you probably want to disable the focus ring.
         off
 
-        width 4
-        active-color "#ffc87f"
-        inactive-color "#505050"
+        width 3
+        // active-color "#ffc87f"
+        // inactive-color "#505050"
 
         // Color of the border around windows that request your attention.
-        urgent-color "#9b0000"
+        // urgent-color "#9b0000"
 
         // Gradients can use a few different interpolation color spaces.
         // For example, this is a pastel rainbow gradient via in="oklch longer hue".
@@ -77,7 +77,7 @@
     // You can enable drop shadows for windows.
     shadow {
         // Uncomment the next line to enable shadows.
-        // on
+        on
 
         // By default, the shadow draws only around its window, and not behind it.
         // Uncomment this setting to make the shadow draw behind its window.
@@ -102,7 +102,7 @@
         softness 30
 
         // Spread expands the shadow.
-        spread 5
+        spread 9
 
         // Offset moves the shadow relative to the window.
         offset x=0 y=5
@@ -122,7 +122,7 @@
         // top 64
         // bottom 64
     }
-    }
+}
 
 gestures {
     // This disables all hot corners across all monitors
@@ -137,7 +137,7 @@ cursor {
     hide-after-inactive-ms 1000
 }
 blur {
-    // off
+    off
     passes 3
     offset 3.0
     noise 0.02

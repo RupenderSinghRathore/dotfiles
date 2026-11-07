@@ -98,6 +98,25 @@ return {
           runInTerminal = false,
         },
         {
+          name = "launch with args",
+          type = "codelldb",
+          request = "launch",
+
+          program = function()
+            return vim.fn.input("Executable: ", vim.fn.getcwd() .. "/", "file")
+          end,
+
+          args = function()
+            local input = vim.fn.input("Arguments: ")
+            return vim.split(input, " ")
+          end,
+
+          cwd = "${workspaceFolder}",
+
+          stopOnEntry = false,
+          runInTerminal = false,
+        },
+        {
           name = "launch in terminal",
           type = "codelldb",
           request = "launch",
@@ -113,7 +132,6 @@ return {
         },
       }
 
-      dap.configurations.cpp = dap.configurations.c
       dap.configurations.cpp = dap.configurations.c
 
       dap.adapters.python = function(cb, config)

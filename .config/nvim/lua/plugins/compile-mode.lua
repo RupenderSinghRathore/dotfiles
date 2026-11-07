@@ -1,7 +1,7 @@
 return {
-  -- "ej-shafran/compile-mode.nvim",
-  -- version = "^5.0.0",
-  dir = "~/lunaar/projects/study/compile-mode.nvim",
+  "ej-shafran/compile-mode.nvim",
+  version = "^5.0.0",
+  -- dir = "~/lunaar/projects/study/compile-mode.nvim",
   -- you can just use the latest version:
   -- branch = "latest",
   -- or the most up-to-date updates:
@@ -37,8 +37,8 @@ return {
         python = "python %",
         javascript = "node %",
         -- c = "clang -fsanitize=address -g -Iinclude -Wall % -o run && ./run",
-        c = "gcc -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer main.c -o run && ./run",
-        cpp = "g++ -std=c++23 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-omit-frame-pointer src/*.cpp -o run && ./run",
+        c = "gcc -g -Wall % -o run && ./run",
+        cpp = "g++ -std=c++23 -g -Wall % -o run && ./run",
         java = "javac % && java %:t:r",
       },
     }

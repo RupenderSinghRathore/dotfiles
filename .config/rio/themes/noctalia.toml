@@ -1,0 +1,60 @@
+[colors]
+
+# Regular colors
+background = "#191724"
+foreground = "#e0def4"
+
+black = "#373253"
+red = "#eb6f92"
+green = "#ebbcba"
+yellow = "#9ccfd8"
+blue = "#e99996"
+magenta = "#96dce9"
+cyan = "#96d1e9"
+white = "#e0def4"
+
+# Cursor
+cursor = "#ebbcba"
+vi-cursor = "#31748f"
+
+# Navigation
+tabs = "#656182"
+tabs-active = "#e0def4"
+bar = "#26233a"
+split = "#2e2b47"
+
+# Search
+search-match-background = "#9ccfd8"
+search-match-foreground = "#191724"
+search-focused-match-background = "#ebbcba"
+search-focused-match-foreground = "#191724"
+
+# Hints
+hint-foreground = "#e0def4"
+hint-background = "#31748f"
+
+# Selection
+selection-foreground = "#091417"
+selection-background = "#288899"
+
+# Dim colors
+dim-black = "#26233a"
+dim-red = "#a00833"
+dim-green = "#e99996"
+dim-yellow = "#96dce9"
+dim-blue = "#ebbcba"
+dim-magenta = "#9ccfd8"
+dim-cyan = "#31748f"
+dim-white = "#908caa"
+dim-foreground = "#908caa"
+
+# Light colors
+light-black = "#434056"
+light-red = "#eb6f92"
+light-green = "#ebbcba"
+light-yellow = "#9ccfd8"
+light-blue = "#f4c0be"
+light-magenta = "#beebf4"
+light-cyan = "#bee4f4"
+light-white = "#e0def4"
+light-foreground = "#e0def4"

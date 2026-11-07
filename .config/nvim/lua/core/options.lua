@@ -133,5 +133,59 @@ vim.api.nvim_create_user_command("Pydoc", function(opts)
   vim.bo.modifiable = false
 end, { nargs = 1 })
 
+vim.api.nvim_create_user_command("Cppman", function(opts)
+  -- Create a new scratch buffer
+  vim.cmd("new")
+  vim.bo.buftype = "nofile"
+  vim.bo.bufhidden = "wipe"
+  vim.bo.swapfile = false
+  vim.bo.modifiable = true
+
+  -- Run cppman and read output into the buffer
+  vim.cmd("read !cppman " .. vim.fn.shellescape(opts.args))
+
+  -- Remove the first (empty) line that :read adds
+  vim.cmd("1delete")
+
+  -- Set it as a manpage buffer for nice formatting
+  vim.bo.filetype = "man"
+  vim.bo.modified = false
+  vim.bo.modifiable = false
+end, { nargs = 1 })
+
+vim.api.nvim_create_user_command("Go", function(opts)
+  vim.cmd("new")
+  local buf = vim.api.nvim_get_current_buf()
+
+  vim.bo[buf].buftype = "nofile"
+  vim.bo[buf].bufhidden = "wipe"
+  vim.bo[buf].swapfile = false
+  vim.bo[buf].buflisted = false
+
+  local lines = vim.fn.systemlist("go doc " .. opts.args)
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+
+  vim.bo[buf].filetype = "go"
+  vim.bo[buf].modified = false
+  vim.bo[buf].modifiable = false
+
+  vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = buf, silent = true, nowait = true })
+end, { nargs = 1 })
+
 vim.opt.conceallevel = 2
 vim.opt.concealcursor = "nc"
+
+-- cmdline completions
+vim.opt.wildmenu = true
+vim.opt.wildoptions = "pum,fuzzy" -- popup menu, fuzzy matching
+vim.opt.wildmode = "noselect:lastused,full"
+vim.opt.pumborder = "rounded" -- single, double, rounded, solid, shadow, none
+-- vim.opt.pumblend = 10 -- optional transparency
+vim.opt.pumheight = 12 -- optional max height
+
+vim.api.nvim_create_autocmd("CmdlineChanged", {
+  pattern = { ":" },
+  callback = function()
+    vim.fn.wildtrigger()
+  end,
+})

@@ -99,3 +99,9 @@ end
 alias tldr-fzf="bash -c 'tldr -l | fzf --preview \"tldr {1} --color=always\" --preview-window=right,70% | xargs tldr'"
 
 alias te="text-editor"
+alias emcc="/usr/lib/emscripten/emcc"
+alias storage="dua i"
+
+alias cmd='cmake -B build -DCMAKE_BUILD_TYPE=Debug && cmake --build build'
+alias cmr='cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build'
+alias cmb='bear -- cmake --build build'

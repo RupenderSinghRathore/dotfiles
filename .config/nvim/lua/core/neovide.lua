@@ -80,7 +80,7 @@ if vim.g.neovide then
   -- toggle opacity
   --------------------------------------------------------------------------------
   local opaque = 1.0
-  local transparent = 0.85
+  local transparent = 0.80
   local default_opacity = transparent
   vim.g.neovide_opacity = default_opacity
   vim.g.neovide_normal_opacity = default_opacity
@@ -111,10 +111,22 @@ if vim.g.neovide then
   vim.keymap.set("n", "<leader>tT", toggle_opacity, { desc = "Toggle Neovide opacity" })
 
   --------------------------------------------------------------------------------
-  -- enable mouse setup
+  -- mouse setup
   --------------------------------------------------------------------------------
-  vim.o.mouse = "a"
+  vim.o.mouse = ""
   vim.g.neovide_has_mouse_grid_detection = true
+
+  vim.keymap.set("n", "<leader>tm", function()
+    if vim.o.mouse == "" then
+      vim.o.mouse = "a"
+      vim.g.neovide_has_mouse_grid_detection = true
+      print("Mouse Enabled")
+    else
+      vim.o.mouse = ""
+      vim.g.neovide_has_mouse_grid_detection = false
+      print("Mouse Disabled")
+    end
+  end, { desc = "Toggle mouse mode" })
 
   --------------------------------------------------------------------------------
   -- cursor and scroll animation

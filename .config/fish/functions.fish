@@ -51,11 +51,11 @@ function rustp
     and cd $argv[1]
     or return 1
 
-    nvim ./src/main.rs
+    n ./src/main.rs
 end
 
 function npipe
-    nvim (which $argv[1])
+    n (which $argv[1])
 end
 
 function py

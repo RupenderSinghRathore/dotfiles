@@ -24,9 +24,9 @@ while true; do
         notify-send -a "Battery" -u critical -i battery-caution "⚡ Battery Low!" "      ${battery_level}%"
         paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
 
-    elif [[ ("$battery_state" == "Charging" && "$battery_level" -ge "$THRESHOLD2") ]] || [[ "$battery_state" == "Full" ]]; then
-        notify-send -a "Battery" -u critical -i battery "⚡ Battery overflow!" "      ${battery_level}%"
-        paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
+    # elif [[ ("$battery_state" == "Charging" && "$battery_level" -ge "$THRESHOLD2") ]] || [[ "$battery_state" == "Full" ]]; then
+    #     notify-send -a "Battery" -u critical -i battery "⚡ Battery overflow!" "      ${battery_level}%"
+    #     paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga
     elif [[ "$battery_state" == "Unknown" ]] || [[ "$battery_level" == 0 ]]; then
         notify-send -a "Battery" -u critical -i battery-caution "⚡ Battery Fucked!!!!" "      ${battery_level}%"
         paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga

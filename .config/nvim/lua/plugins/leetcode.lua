@@ -4,8 +4,9 @@ return {
   cmd = "Leet",
   dependencies = {
     -- include a picker of your choice, see picker section for more details
-    -- "nvim-lua/plenary.nvim",
-    -- "MunifTanjim/nui.nvim",
+    "nvim-telescope/telescope.nvim",
+    "nvim-lua/plenary.nvim",
+    "MunifTanjim/nui.nvim",
   },
   keys = {
     { "<leader>lo", "<cmd>Leet open<CR>", desc = "open in browser" },

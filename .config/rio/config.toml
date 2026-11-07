@@ -1,0 +1,41 @@
+# See the full configuration reference: https://rioterm.com/docs/config
+theme = "noctalia"
+copy-on-select = true
+enable-scroll-bar = false
+
+[fonts]
+size = 18
+
+
+[font.regular]
+family = "FiraCodeNerdFontMono"
+style = "default"
+
+[fonts.bold]
+family = "FiraCodeNerdFontMono"
+style = "default"
+
+[fonts.italic]
+family = "FiraCodeNerdFontMono"
+style = "default"
+
+[fonts.bold-italic]
+family = "FiraCodeNerdFontMono"
+style = "default"
+
+[bindings]
+keys = [
+  { key = "f11", action = "ToggleFullscreen" },
+
+  # Ctrl+0 -> Reset font size
+  { key = "0", with = "control", action = "ResetFontSize" },
+]
+
+[window]
+opacity = 0.80
+
+[navigation]
+hide-if-single = true
+
+[title]
+content = ""

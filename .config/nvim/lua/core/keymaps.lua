@@ -24,7 +24,17 @@ vim.keymap.set("n", "<leader>cC", "<cmd>Compile<CR>", silent_desc("compile"))
 -- General / Misc
 --------------------------------------------------------------------------------
 
-vim.keymap.set("n", "<leader><leader>", ":! ", silent_desc("command"))
+vim.keymap.set("n", "j", "gj", silent_desc("help"))
+vim.keymap.set("n", "k", "gk", silent_desc("help"))
+
+vim.keymap.set("n", "<leader><leader>", function()
+  vim.ui.input({ prompt = "Command: " }, function(input)
+    if input and input ~= "" then
+      vim.cmd("!" .. input)
+    end
+  end)
+end, { desc = "Prompt and run command" })
+
 vim.keymap.set("n", "<leader>H", ":help ", silent_desc("help"))
 
 vim.keymap.set("n", "<leader>R", "<cmd>restart<CR>", silent_desc("restart"))
@@ -291,7 +301,7 @@ vim.keymap.set("t", "<C-Space>p", [[<C-\><C-n>]] .. "<cmd>tabp<CR>", opts)
 --------------------------------------------------------------------------------
 
 -- Toggle line wrapping
-vim.keymap.set("n", "<leader>lw", "<cmd>set wrap! linebreak! nolist! <CR>", opts)
+vim.keymap.set("n", "<leader>lw", "<cmd>set wrap! linebreak! <CR>", opts)
 -- vim.keymap.set("n", "<leader>lw", "<cmd>set wrap!<CR>", opts)
 
 --------------------------------------------------------------------------------
@@ -312,7 +322,7 @@ vim.keymap.set("n", "<leader>lw", "<cmd>set wrap! linebreak! nolist! <CR>", opts
 -- Snippets
 --------------------------------------------------------------------------------
 
-vim.keymap.set("i", "{K", "{<CR>}<Esc>O", { noremap = true })
+-- vim.keymap.set("i", "{K", "{<CR>}<Esc>O", { noremap = true })
 -- vim.keymap.set("i", "(E", "()<Esc>i", { noremap = true })
 
 --------------------------------------------------------------------------------
