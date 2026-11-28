@@ -78,7 +78,7 @@ bind -M insert \ca beginning-of-line
 bind -M insert \cb backward-char
 bind -M insert \cf forward-char
 
-# Window title
-# function fish_title
-#     echo (prompt_pwd)
-# end
+function reset
+    command reset
+    echo -ne "\e[2 q"
+end

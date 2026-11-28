@@ -1,0 +1,30 @@
+[config]
+
+[templates]
+
+# User-defined templates
+# Add your custom templates below
+# Example:
+# [templates.myapp]
+# input_path = "~/.config/noctalia/templates/myapp.css"
+# output_path = "~/.config/myapp/theme.css"
+# post_hook = "myapp --reload-theme"
+
+# Remove this section and add your own templates
+#[templates.placeholder]
+#input_path = "/etc/xdg/quickshell/noctalia-shell/Assets/Templates/noctalia.json"
+#output_path = "/home/kami-sama/.cache/noctalia/placeholder.json"
+
+[templates.nvim-base16]
+input_path = "~/.config/nvim/lua/core/matugen-template.lua"
+output_path = "~/.config/nvim/lua/core/matugen.lua"
+post_hook = 'pkill -SIGUSR1 nvim'
+
+[templates.rofi]
+input_path = "~/.config/rofi/template.css"
+output_path = "~/.config/rofi/theme.rasi"
+# post_hook = "notify-send 'myapp templated'"
+
+[templates.rio]
+input_path = "~/.config/rio/noctalia-template.toml"
+output_path = "~/.config/rio/themes/noctalia.toml"

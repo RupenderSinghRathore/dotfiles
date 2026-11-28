@@ -6,7 +6,7 @@
   <property name="pressureMultiplier" value="1"/>
   <property name="zoomGesturesEnabled" value="true"/>
   <property name="selectedToolbar" value="Portrait"/>
-  <property name="lastSavePath" value="/home/kami-sama/Documents/books/gate"/>
+  <property name="lastSavePath" value="/home/kami-sama/Documents/hand notes"/>
   <property name="lastOpenPath" value=""/>
   <property name="lastImagePath" value=""/>
   <property name="edgePanSpeed" value="20"/>
@@ -73,7 +73,7 @@
   <property name="addVerticalSpace" value="false"/>
   <property name="addVerticalSpaceAmountAbove" value="150"/>
   <property name="addVerticalSpaceAmountBelow" value="150"/>
-  <property name="unlimitedScrolling" value="false"/>
+  <property name="unlimitedScrolling" value="true"/>
   <property name="drawDirModsEnabled" value="false"/>
   <property name="drawDirModsRadius" value="50"/>
   <property name="snapRotation" value="true"/>
@@ -101,7 +101,7 @@
   <property name="preloadPagesAfter" value="5"/>
   <property name="eagerPageCleanup" value="true"/>
   <!--Config for new pages-->
-  <property name="pageTemplate" value="xoj/template&#10;copyLastPageSize=false&#10;copyLastPageSettings=true&#10;size=595.275591x340.152000&#10;backgroundType=plain&#10;backgroundColor=#272628&#10;"/>
+  <property name="pageTemplate" value="xoj/template&#10;copyLastPageSize=false&#10;copyLastPageSettings=true&#10;size=907.086614x510.236220&#10;backgroundType=ruled&#10;backgroundColor=#272628&#10;"/>
   <property name="sizeUnit" value="cm"/>
   <property name="audioFolder" value=""/>
   <property name="audioInputDevice" value="-1"/>
@@ -261,7 +261,7 @@
     </data>
     <data name="pen">
       <attribute name="color" type="hex" value="ffffffff"/>
-      <attribute name="drawingType" type="string" value="default"/>
+      <attribute name="drawingType" type="string" value="strokeRecognizer"/>
       <attribute name="fill" type="int" value="0"/>
       <attribute name="fillAlpha" type="int" value="128"/>
       <attribute name="size" type="string" value="THIN"/>

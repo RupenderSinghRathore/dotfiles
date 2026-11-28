@@ -159,7 +159,8 @@ window-rule {
 }
 window-rule {
     // match app-id="Spotify"
-    match app-id=r"(?i)^spotify$"
+    // match app-id=r"(?i)^spoti$"
+    match app-id=r"spotifast"
     open-on-workspace "4"
     default-column-width { fixed 830; }
 }

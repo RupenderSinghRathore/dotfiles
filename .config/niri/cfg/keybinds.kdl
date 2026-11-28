@@ -26,9 +26,7 @@ binds {
         spawn-sh "/home/kami-sama/.local/omarchy/bin/niri-launch-or-focus thunar"
     }
     Mod+M hotkey-overlay-title="Open spotify" {
-        spawn-sh "/home/kami-sama/.local/omarchy/bin/niri-launch-or-focus spotify"
-        // spawn-sh "/home/kami-sama/.local/omarchy/bin/niri-focus ncspot"
-        // spawn-sh "/home/kami-sama/.local/omarchy/bin/niri-launch-or-focus spotube"
+        spawn-sh "/home/kami-sama/.local/omarchy/bin/niri-launch-or-focus spotifast"
     }
     Alt+O hotkey-overlay-title="Focus sioyek" {
         spawn-sh "/home/kami-sama/.local/omarchy/bin/niri-focus sioyek"
@@ -55,22 +53,22 @@ binds {
 
     // Spotify controls
     Mod+S allow-when-locked=true {
-        spawn-sh "playerctl --player=spotify,limusic play-pause"
+        spawn-sh "playerctl --player=spotify,spotifast,ytm_rs play-pause"
     }
     Mod+Up allow-when-locked=true {
-        spawn-sh "playerctl --player=spotify volume 0.05+"    
+        spawn-sh "playerctl --player=spotify,spotifast,ytm_rs volume 0.05+"    
         // spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
     }
 
     Mod+Down allow-when-locked=true {
-        spawn-sh "playerctl --player=spotify volume 0.05-"    
+        spawn-sh "playerctl --player=spotify,spotifast,ytm_rs volume 0.05-"    
         // spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     }
     Mod+Right allow-when-locked=true {
-        spawn-sh "playerctl --player=spotify,ncspot,spotube,limusic next"
+        spawn-sh "playerctl --player=spotify,spotifast,ytm_rs next"
     }
     Mod+Left allow-when-locked=true {
-        spawn-sh "playerctl --player=spotify,ncspot,spotube,limusic previous"
+        spawn-sh "playerctl --player=spotify,spotifast,ytm_rs previous"
     }
     // Floating windows
     // Alt+B hotkey-overlay-title="Bluetooth" { spawn-sh "alacritty --class popup -e /usr/bin/bluetui"; }

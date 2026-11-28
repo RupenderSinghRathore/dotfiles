@@ -4,12 +4,12 @@ vim.g.maplocalleader = " "
 
 local opts = { noremap = true, silent = false }
 
-local function desc(desc)
-  return { noremap = true, silent = false, desc = desc }
+local function desc(d)
+  return { noremap = true, silent = false, desc = d }
 end
 
-local function silent_desc(desc)
-  return { noremap = true, silent = true, desc = desc }
+local function silent_desc(d)
+  return { noremap = true, silent = true, desc = d }
 end
 -- local opts2 = { noremap = true, silent = true }
 
@@ -24,8 +24,15 @@ vim.keymap.set("n", "<leader>cC", "<cmd>Compile<CR>", silent_desc("compile"))
 -- General / Misc
 --------------------------------------------------------------------------------
 
-vim.keymap.set("n", "j", "gj", silent_desc("help"))
-vim.keymap.set("n", "k", "gk", silent_desc("help"))
+-- vim.keymap.set({"n", "v"}, "j", "gj", silent_desc("help"))
+-- vim.keymap.set({"n", "v"}, "k", "gk", silent_desc("help"))
+vim.keymap.set({ "n", "v" }, "j", function()
+  return vim.v.count > 0 and "j" or "gj"
+end, { expr = true, silent = true, desc = "Smart down (visual on j, logical on <count>j)" })
+
+vim.keymap.set({ "n", "v" }, "k", function()
+  return vim.v.count > 0 and "k" or "gk"
+end, { expr = true, silent = true, desc = "Smart up (visual on k, logical on <count>k)" })
 
 vim.keymap.set("n", "<leader><leader>", function()
   vim.ui.input({ prompt = "Command: " }, function(input)
@@ -37,7 +44,7 @@ end, { desc = "Prompt and run command" })
 
 vim.keymap.set("n", "<leader>H", ":help ", silent_desc("help"))
 
-vim.keymap.set("n", "<leader>R", "<cmd>restart<CR>", silent_desc("restart"))
+-- vim.keymap.set("n", "<leader>R", "<cmd>restart<CR>", silent_desc("restart"))
 
 vim.keymap.set("n", "<leader>S", "<cmd>w !sudo tee %<CR>", silent_desc("save with sudo"))
 

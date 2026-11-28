@@ -7,3 +7,5 @@ colemak-dh
 .config/emacs/auto-save-list/
 .config/emacs/eln-cache/
 .config/emacs/elpaca/
+
+.config/nvim/lua/matugen.lua

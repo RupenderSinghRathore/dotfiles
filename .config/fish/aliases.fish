@@ -41,7 +41,7 @@ alias dockerls='docker ps --format "table {{.ID}}\t{{.Image}}\t{{.Ports}}\t{{.Na
 
 alias p='echo "Battery Percentage "(cat /sys/class/power_supply/BAT0/capacity)"%"'
 
-alias archclean='yay -Ycc'
+alias archclean='yay -Yc'
 alias mpvtty='mpv --vo=drm'
 
 alias batterystat='upower -i /org/freedesktop/UPower/devices/battery_BAT0 | less'
@@ -102,6 +102,16 @@ alias te="text-editor"
 alias emcc="/usr/lib/emscripten/emcc"
 alias storage="dua i"
 
-alias cmd='cmake -B build -DCMAKE_BUILD_TYPE=Debug && cmake --build build'
-alias cmr='cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build'
-alias cmb='bear -- cmake --build build'
+# Configure once 
+alias cmc='cmake -B build -DCMAKE_BUILD_TYPE=Debug'
+# Debug build
+alias cmd='cmake --build build'
+# Build and run tests
+alias cmt='cmake --build build && ctest --test-dir build --output-on-failure'
+# alias cmt='cmake --build build && CTEST_OUTPUT_COLOR=1 CLICOLOR_FORCE=1 ctest --test-dir build --output-on-failure'
+# Run the main binary quickly after building
+alias cmr='cmake --build build && ./build/rush'
+# Switch to Release build mode
+alias cmrel='cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build'
+# Bear for LSP
+alias cmb='bear -- cmake --build build' 
