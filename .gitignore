@@ -8,4 +8,9 @@ colemak-dh
 .config/emacs/eln-cache/
 .config/emacs/elpaca/
 
+# auto-generated themes
 .config/nvim/lua/matugen.lua
+.config/alacritty/themes/noctalia.toml
+.config/kitty/themes/noctalia.conf
+.config/niri/noctalia.kdl
+.config/rofi/noctalia.rasi
