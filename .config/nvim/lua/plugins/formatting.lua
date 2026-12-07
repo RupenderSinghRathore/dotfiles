@@ -12,7 +12,8 @@ return {
         -- },
         clang_format = {
           prepend_args = {
-            "--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, UseTab: Never, ColumnLimit: 80, AlignAfterOpenBracket: BlockIndent, BinPackParameters: false, BinPackArguments: false, Cpp11BracedListStyle: true, AlwaysBreakAfterReturnType: None, PenaltyReturnTypeOnItsOwnLine: 1000, AllowShortIfStatementsOnASingleLine: WithoutElse}",
+            -- "--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, UseTab: Never, ColumnLimit: 100, AlignAfterOpenBracket: BlockIndent, BinPackParameters: false, BinPackArguments: false, Cpp11BracedListStyle: true, AlwaysBreakAfterReturnType: None, PenaltyReturnTypeOnItsOwnLine: 1000, AllowShortIfStatementsOnASingleLine: WithoutElse}",
+            "--style={BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, UseTab: Never, ColumnLimit: 100, AlignAfterOpenBracket: Align, BinPackArguments: true, BinPackParameters: true, Cpp11BracedListStyle: true, BreakBeforeBraces: Attach, AlwaysBreakTemplateDeclarations: Yes, AlwaysBreakAfterReturnType: None, PenaltyReturnTypeOnItsOwnLine: 1000, AllowShortIfStatementsOnASingleLine: WithoutElse, AllowShortBlocksOnASingleLine: Empty}",
           },
         },
         shfmt = {

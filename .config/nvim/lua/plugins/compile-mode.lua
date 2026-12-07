@@ -19,7 +19,7 @@ return {
       -- set this to fix tab completion in command mode:
       input_word_completion = true,
       recompile_no_fail = true,
-      max_lines = 1000,
+      max_lines = 10000,
       -- use_pseudo_terminal = true,
 
       -- to add ANSI escape code support, add:
@@ -37,8 +37,8 @@ return {
         python = "python %",
         javascript = "node %",
         -- c = "clang -fsanitize=address -g -Iinclude -Wall % -o run && ./run",
-        c = "gcc -g -Wall % -o run && ./run",
-        cpp = "g++ -std=c++23 -g -Wall % -o run && ./run",
+        c = "cc -g -Wall % -o run && ./run",
+        cpp = "c++ -std=c++23 -g % -o run && ./run",
         java = "javac % && java %:t:r",
       },
     }

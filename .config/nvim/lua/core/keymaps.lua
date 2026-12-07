@@ -34,13 +34,18 @@ vim.keymap.set({ "n", "v" }, "k", function()
   return vim.v.count > 0 and "k" or "gk"
 end, { expr = true, silent = true, desc = "Smart up (visual on k, logical on <count>k)" })
 
-vim.keymap.set("n", "<leader><leader>", function()
-  vim.ui.input({ prompt = "Command: " }, function(input)
-    if input and input ~= "" then
-      vim.cmd("!" .. input)
-    end
-  end)
-end, { desc = "Prompt and run command" })
+-- vim.keymap.set("n", "<leader><leader>", function()
+--   vim.ui.input({ prompt = "Command: " }, function(input)
+--     if input and input ~= "" then
+--       vim.cmd("!" .. input)
+--     end
+--   end)
+-- end, { desc = "Prompt and run command" })
+
+local commands = require("core.commands")
+
+vim.keymap.set("n", "<leader><leader>", commands.prompt_input, { desc = "Prompt and run command" })
+vim.keymap.set("n", "<leader>ce", commands.open_editor, { desc = "Prompt and run multi-line command" })
 
 vim.keymap.set("n", "<leader>H", ":help ", silent_desc("help"))
 
